@@ -330,9 +330,10 @@ class _AsmMixin(object):
                         | __ASM asm_volatile
                         | ASM asm_volatile
         """
-        p[0] = p[1]
-        if p[2]:
-            p[0] += ' ' + p[2]
+        if p[2]:  # if asm_volatile is not empty
+            p[0] = p[1] + ' ' + p[2]
+        else:
+            p[0] = p[1]
 
     def p_asm_volatile(self, p):
         """ asm_volatile : VOLATILE

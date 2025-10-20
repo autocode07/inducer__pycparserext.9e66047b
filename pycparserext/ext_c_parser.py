@@ -149,7 +149,7 @@ def to_decl_ext(d):
         raise TypeError("unexpected decl type: %s" % type(d).__name__)
 
 
-class FuncDeclExt(c_ast.Node):
+class FuncDeclExt():
     def __init__(self, args, type, attributes, asm, coord=None):
         self.args = args
         self.type = type

@@ -217,11 +217,6 @@ class _AttributesMixin(object):
         """
         p[0] = c_ast.ID(name="const", coord=self._coord(p.lineno(1)))
 
-    def p_attribute_3(self, p):
-        """ attribute : assignment_expression
-        """
-        p[0] = p[1]
-
     # {{{ /!\ names must match C parser to override
 
     @parameterized(('id', 'ID'), ('typeid', 'TYPEID'), ('typeid_noparen', 'TYPEID'))

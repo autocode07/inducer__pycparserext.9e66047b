@@ -102,9 +102,9 @@ class AsmAndAttributesMixin(object):
         elif typ == c_ast.IdentifierType:
             return ' '.join(n.names) + ' '
         elif typ in (c_ast.ArrayDecl, c_ast.PtrDecl, c_ast.FuncDecl, FuncDeclExt):
-            return self._generate_type(n.type, modifiers + [n])
-        else:
             return self.visit(n)
+        else:
+            return self._generate_type(n.type, modifiers + [n])
 
     def _generate_decl(self, n):
         """ Generation from a Decl node.

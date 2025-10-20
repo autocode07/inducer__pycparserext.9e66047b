@@ -446,7 +446,7 @@ class GnuCParser(_AsmAndAttributesMixin, CParserBase):
     def p_gnu_statement_expression(self, p):
         """ gnu_statement_expression : LPAREN compound_statement RPAREN
         """
-        p[0] = p[2]
+        p[0] = c_ast.ExprList([p[2]], p[2].coord if p[2] else self._token_coord(p, 1))
 
     def p_gnu_primary_expression_6(self, p):
         """ primary_expression : gnu_statement_expression """

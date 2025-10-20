@@ -3,21 +3,15 @@ from pycparserext.ext_c_parser import FuncDeclExt, TypeDeclExt
 import pycparser.c_ast as c_ast
 
 
-class CGeneratorBase(CGeneratorBaseBuggy):
-    # bug fix
-    def visit_UnaryOp(self, n):
-        operand = self._parenthesize_unless_simple(n.expr)
-        if n.op == 'p++':
-            return '%s++' % operand
-        elif n.op == 'p--':
-            return '%s--' % operand
-        elif n.op == 'sizeof':
-            # Always parenthesize the argument of sizeof since it can be
-            # a name.
-            return 'sizeof(%s)' % self.visit(n.expr)
-        else:
-            # avoid merging of "- - x" or "__real__varname"
-            return '%s %s' % (n.op, operand)
+def visit_UnaryOp(self, n):
+    """TODO: Implement this function"""
+    operand = self.visit(n.expr)
+    if n.op == 'p++':
+        return '(%s)++' % operand
+    elif n.op == 'p--':
+        return '(%s)--' % operand
+    else:
+        return '%s(%s)' % (n.op, operand)
 
 
 class AsmAndAttributesMixin(object):

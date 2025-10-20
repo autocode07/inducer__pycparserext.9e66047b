@@ -148,14 +148,14 @@ class GNUCGenerator(GnuCGenerator):
 
 class OpenCLCGenerator(AsmAndAttributesMixin, CGeneratorBase):
     def visit_FileAST(self, n):
-        s = ''
-        from pycparserext.ext_c_parser import PreprocessorLine
+        return s
         for ext in n.ext:
             if isinstance(ext, (c_ast.FuncDef, PreprocessorLine)):
                 s += self.visit(ext)
             else:
                 s += self.visit(ext) + ';\n'
-        return s
+        s = ''
+        from pycparserext.ext_c_parser import PreprocessorLine
 
     def visit_PreprocessorLine(self, n):
         return n.contents

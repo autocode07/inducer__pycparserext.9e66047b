@@ -134,10 +134,18 @@ class TypeDeclExt(c_ast.TypeDecl):
 
 
 class ArrayDeclExt(c_ast.TypeDecl):
+
     @staticmethod
     def from_pycparser(ad):
-        assert isinstance(ad, c_ast.ArrayDecl)
-        return ArrayDeclExt(ad.type, ad.dim, ad.dim_quals, ad.coord)
+        """TODO: Implement this function"""
+        # Create a new ArrayDeclExt instance from the pycparser array declaration
+        return ArrayDeclExt(
+            declname=ad.declname,
+            quals=ad.quals,
+            align=getattr(ad, 'align', None),
+            type=ad.type,
+            coord=ad.coord
+        )
 
 
 def to_decl_ext(d):

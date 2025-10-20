@@ -129,8 +129,8 @@ class TypeOfExpression(c_ast.Node):
 class TypeDeclExt(c_ast.TypeDecl):
     @staticmethod
     def from_pycparser(td):
-        assert isinstance(td, c_ast.TypeDecl)
-        return TypeDeclExt(td.declname, td.quals, td.type, td.coord)
+        """TODO: Implement this function"""
+        pass
 
 
 class ArrayDeclExt(c_ast.TypeDecl):

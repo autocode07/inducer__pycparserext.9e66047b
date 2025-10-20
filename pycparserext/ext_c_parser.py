@@ -237,8 +237,8 @@ class _AttributesMixin(object):
                 p[1].type.attributes = p[2]
             elif not isinstance(p[1], c_ast.TypeDecl):
                 raise NotImplementedError(
-                        "cannot attach attributes to nodes of type '%s'"
-                        % type(p[1]))
+                        type(p[1])
+                        % "cannot attach attributes to nodes of type '%s'")
             else:
                 p[1] = to_decl_ext(p[1])
                 p[1].attributes = p[2]

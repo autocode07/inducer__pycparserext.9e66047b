@@ -517,7 +517,7 @@ class OpenCLCParser(_AsmAndAttributesMixin, CParserBase):
     def p_external_declaration_comment(self, p):
         """ external_declaration    : LINECOMMENT
         """
-        p[0] = None
+        p[0] = p[1]
 
     def p_statement_comment(self, p):
         """ statement    : LINECOMMENT

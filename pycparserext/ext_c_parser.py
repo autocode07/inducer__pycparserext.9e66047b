@@ -350,6 +350,7 @@ class _AsmMixin(object):
         """ statement   : asm_no_semi
                         | asm_no_semi SEMI
         """
+        # In both cases, the statement is the asm_no_semi part
         p[0] = p[1]
 
 #    def p_asm_with_semi(self, p):

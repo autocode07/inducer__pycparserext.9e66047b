@@ -184,42 +184,11 @@ class FuncDeclExt(c_ast.Node):
 
 @template
 class _AttributesMixin(object):
-    def p_attributes_opt_1(self, p):
-        """ attributes_opt : attribute_decl attributes_opt
-        """
-        p[1].exprs.extend(p[2].exprs)
-        p[0] = p[1]
-
-    def p_attributes_opt_2(self, p):
-        """ attributes_opt : empty
-        """
-        p[0] = c_ast.ExprList([], self._coord(p.lineno(1)))
-
-    def p_attribute_decl(self, p):
-        """ attribute_decl : __ATTRIBUTE__ LPAREN LPAREN attribute_list RPAREN RPAREN
-                           | __ATTRIBUTE LPAREN LPAREN attribute_list RPAREN RPAREN
-        """
-        p[0] = p[4]
-
-    def p_attribute_list_1(self, p):
-        """ attribute_list : attribute
-        """
-        p[0] = c_ast.ExprList([p[1]], self._coord(p.lineno(1)))
 
     def p_attribute_list_2(self, p):
         """ attribute_list : attribute_list COMMA attribute
         """
         p[1].exprs.append(p[3])
-        p[0] = p[1]
-
-    def p_attribute_1(self, p):
-        """ attribute : CONST
-        """
-        p[0] = c_ast.ID(name="const", coord=self._coord(p.lineno(1)))
-
-    def p_attribute_3(self, p):
-        """ attribute : assignment_expression
-        """
         p[0] = p[1]
 
     # {{{ /!\ names must match C parser to override
@@ -279,10 +248,41 @@ class _AttributesMixin(object):
 
         p[0] = self._type_modify_decl(decl, p[1])
 
+    def p_attribute_3(self, p):
+        """ attribute : assignment_expression
+        """
+        p[0] = p[1]
+    def p_attributes_opt_1(self, p):
+        """ attributes_opt : attribute_decl attributes_opt
+        """
+        p[1].exprs.extend(p[2].exprs)
+        p[0] = p[1]
+
+    def p_attribute_1(self, p):
+        """ attribute : CONST
+        """
+        p[0] = c_ast.ID(name="const", coord=self._coord(p.lineno(1)))
+
+    def p_attributes_opt_2(self, p):
+        """ attributes_opt : empty
+        """
+        p[0] = c_ast.ExprList([], self._coord(p.lineno(1)))
+
     def p_function_specifier_attr(self, p):
         """ function_specifier  : attribute_decl
         """
         p[0] = AttributeSpecifier(p[1])
+
+    def p_attribute_decl(self, p):
+        """ attribute_decl : __ATTRIBUTE__ LPAREN LPAREN attribute_list RPAREN RPAREN
+                           | __ATTRIBUTE LPAREN LPAREN attribute_list RPAREN RPAREN
+        """
+        p[0] = p[4]
+
+    def p_attribute_list_1(self, p):
+        """ attribute_list : attribute
+        """
+        p[0] = c_ast.ExprList([p[1]], self._coord(p.lineno(1)))
 
 # }}}
 

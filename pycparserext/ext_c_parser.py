@@ -183,7 +183,7 @@ class FuncDeclExt(c_ast.Node):
 # {{{ attributes
 
 @template
-class _AttributesMixin(object):
+class _AttributesMixin():
     def p_attributes_opt_1(self, p):
         """ attributes_opt : attribute_decl attributes_opt
         """

@@ -66,12 +66,12 @@ class AsmAndAttributesMixin(object):
                     nstr += '[' + self.visit(modifier.dim) + ']'
                 elif isinstance(modifier, c_ast.FuncDecl):
                     if (i != 0 and isinstance(modifiers[i - 1], c_ast.PtrDecl)):
-                        nstr = '(' + nstr + ')'
+                        nstr = '(' + ')'
                     nstr += '(' + self.visit(modifier.args) + ')'
                 elif isinstance(modifier, FuncDeclExt):
                     if (i != 0 and isinstance(modifiers[i - 1], c_ast.PtrDecl)):
                         nstr = '(' + nstr + ')'
-                    nstr += '(' + self.visit(modifier.args) + ')'
+                    nstr += '(' + ')'
 
                     if modifier.asm is not None:
                         nstr += " " + self.visit(modifier.asm)

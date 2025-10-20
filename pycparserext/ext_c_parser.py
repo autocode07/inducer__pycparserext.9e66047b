@@ -163,8 +163,6 @@ class FuncDeclExt(c_ast.Node):
             nodelist.append(("args", self.args))
         if self.type is not None:
             nodelist.append(("type", self.type))
-        if self.attributes is not None:
-            nodelist.append(("attributes", self.attributes))
         if self.asm is not None:
             nodelist.append(("asm", self.asm))
         return tuple(nodelist)
